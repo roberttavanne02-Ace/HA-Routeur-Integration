@@ -1,0 +1,174 @@
+{
+  "config": {
+    "flow_title": "Smart PV-Router ({host})",
+    "step": {
+      "user": {
+        "title": "Smart PV-Router",
+        "description": "Address of the router on your local network.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "pvrouter.local or the IP address of the router (firmware V12_36 or later)."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Smart PV-Router found",
+        "description": "Add the Smart PV-Router found at {host}?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the router. Check the address and that the router is on the same network.",
+      "not_router": "This device answers, but it is not a Smart PV-Router.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Smart PV-Router is already configured.",
+      "cannot_connect": "Cannot reach the router.",
+      "not_router": "This device is not a Smart PV-Router."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Output 2 load",
+        "description": "Appliance connected to Output 2: it sets the icon and name shown on the Smart PV-Router card.",
+        "data": {
+          "output_2_type": "Load type",
+          "output_2_name": "Name (optional)",
+            "grafana_url": "Online charts (address)"
+        },
+        "data_description": {
+          "output_2_name": "Leave empty to use the type name."
+        }
+      }
+    }
+  },
+  "selector": {
+    "output_2_type": {
+      "options": {
+        "other": "Other (Output 2)",
+        "radiator": "Radiator",
+        "pool": "Pool",
+        "hot_tub": "Hot tub",
+        "ev": "Car (Green'Up socket)",
+        "heat_pump": "Heat pump",
+        "water_heater": "Second water heater",
+        "air_conditioner": "Air conditioning",
+        "socket": "Socket"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "output_1_active": { "name": "Output 1 active" },
+      "output_2_active": { "name": "Output 2 active" },
+      "output_1_saturated": { "name": "Output 1 load saturated" },
+      "output_2_saturated": { "name": "Output 2 load saturated" },
+      "night_period": { "name": "Night period" },
+      "anti_bacteria_cycle": { "name": "Anti-bacteria cycle" },
+      "battery_connected": { "name": "Battery connected" },
+      "mqtt_connected": { "name": "MQTT connected" }
+    },
+    "button": {
+      "calibrate_output_2": { "name": "Calibrate output 2" }
+    },
+    "number": {
+      "night_setpoint": { "name": "Night heating temperature" },
+      "boost_duration": { "name": "Boost duration" },
+      "auto_threshold": { "name": "Auto threshold" },
+      "load_shedding_power": { "name": "Load shedding power" },
+      "dimmer_target": { "name": "Dimmer target" },
+      "manual_dimmer_1": { "name": "Manual dimmer output 1" },
+      "manual_dimmer_2": { "name": "Manual dimmer output 2" }
+    },
+    "select": {
+      "output_1_mode": {
+        "name": "Output 1 mode",
+        "state": {
+          "stop": "Off",
+          "auto": "Automatic",
+          "forced": "Forced on",
+          "dimmer": "Dimmer",
+          "manual_dimmer": "Manual dimmer"
+        }
+      },
+      "output_2_mode": {
+        "name": "Output 2 mode",
+        "state": {
+          "stop": "Off",
+          "auto": "Automatic",
+          "forced": "Forced on",
+          "dimmer": "Dimmer",
+          "manual_dimmer": "Manual dimmer"
+        }
+      }
+    },
+    "sensor": {
+      "grid_power": { "name": "Grid power" },
+      "grid_export_power": { "name": "Grid export power" },
+      "solar_power": { "name": "Solar power" },
+      "diverted_power": { "name": "Diverted power" },
+      "battery_power": { "name": "Battery power" },
+      "battery_level": { "name": "Battery level" },
+      "ev_charger_power": { "name": "EV charger power" },
+      "house_power": { "name": "House consumption" },
+      "output_1_power": { "name": "Output 1 power" },
+      "output_2_power": { "name": "Output 2 power" },
+      "grid_voltage": { "name": "Grid voltage" },
+      "grid_current": { "name": "Grid current" },
+      "output_current": { "name": "Output current" },
+      "grid_import_energy": { "name": "Grid import energy" },
+      "grid_export_energy": { "name": "Grid export energy" },
+      "solar_energy": { "name": "Solar energy" },
+      "diverted_energy": { "name": "Diverted energy" },
+      "solar_diverted_energy": { "name": "Solar diverted energy" },
+      "self_sufficiency": { "name": "Self-sufficiency today" },
+      "self_consumption": { "name": "Self-consumption today" },
+      "diversion_efficiency": { "name": "Diversion efficiency" },
+      "water_heater_temperature": { "name": "Water heater temperature" },
+      "car_state": {
+        "name": "Car state",
+        "state": {
+          "unplugged": "Unplugged",
+          "plugged": "Plugged in",
+          "charging": "Charging",
+          "ventilation": "Ventilation",
+          "unknown": "Unknown"
+        }
+      },
+      "probe_2_temperature": { "name": "Probe 2 temperature" },
+      "boost_remaining": { "name": "Boost remaining" },
+      "output_1_load": { "name": "Output 1 load" },
+      "output_2_load": { "name": "Output 2 load" },
+      "grid_alarm": {
+        "name": "Grid alarm",
+        "state": {
+          "none": "None",
+          "no_measure": "No measurement (No GRID)",
+          "frozen": "Frozen measurement"
+        }
+      },
+      "router_time": { "name": "Router time" },
+      "wifi_signal": { "name": "WiFi signal" },
+      "rtc_temperature": { "name": "RTC temperature" }
+    },
+    "switch": {
+      "boost": { "name": "Boost" },
+      "ecomax": { "name": "EcoMax" },
+      "display": { "name": "Display" },
+      "relaunch_output_2": { "name": "Output 2 night heating from grid" }
+    },
+    "time": {
+      "time_slot_1_start": { "name": "Time slot 1 start" },
+      "time_slot_1_end": { "name": "Time slot 1 end" },
+      "time_slot_2_start": { "name": "Time slot 2 start" },
+      "time_slot_2_end": { "name": "Time slot 2 end" }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The Smart PV-Router did not carry out the command."
+    }
+  }
+}
